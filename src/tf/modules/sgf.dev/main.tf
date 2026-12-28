@@ -54,6 +54,13 @@ locals {
       proxied = true
       ttl     = 1
     }
+    cms_staging = {
+      name    = "cms-staging"
+      type    = "CNAME"
+      content = var.k3s_tunnel_target
+      proxied = true
+      ttl     = 1
+    }
     covidsupport = {
       name    = "covidsupport"
       type    = "CNAME"
