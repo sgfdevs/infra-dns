@@ -13,7 +13,10 @@ resource "cloudflare_ruleset" "cache" {
         (http.host in {"www.sgf.dev" "staging.sgf.dev"}
          and ssl
          and http.request.method eq "GET"
-         and ends_with(http.request.uri.path, "/")
+         and http.request.uri.path.extension eq ""
+         and not starts_with(http.request.uri.path, "/api/")
+         and not starts_with(http.request.uri.path, "/health/")
+         and not starts_with(http.request.uri.path, "/_app/")
          and (http.request.uri.query eq "" or starts_with(http.request.uri.query, "skills="))
          and not http.request.headers.truncated
          and http.cookie eq ""
