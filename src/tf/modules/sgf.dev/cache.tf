@@ -12,7 +12,6 @@ resource "cloudflare_ruleset" "cache" {
       expression = trimspace(<<-EXPR
         (http.host in {"www.sgf.dev" "staging.sgf.dev"}
          and http.request.uri.path.extension eq ""
-         and http.cookie eq ""
          and not any(http.request.headers["authorization"][*] ne "")
          and not any(http.request.headers["preview"][*] ne ""))
       EXPR
